@@ -1,0 +1,1292 @@
+{
+    "25llgYKgGm": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "AMH4XREhMw": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true,
+        "num_tools": 1,
+        "tool:0": {
+            "height": 1,
+            "id": "M3fJjDt9iR",
+            "layer": "Nqq7N2wbbY",
+            "name": "Stamp",
+            "shape": "Rectangle",
+            "tiles": [
+                {
+                    "apply_material": true,
+                    "apply_value": false,
+                    "data_value": 0,
+                    "palette_index": 0
+                }
+            ],
+            "tool": "TileBrush",
+            "version": 2,
+            "width": 1
+        }
+    },
+    "Gn4yvx0xts": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSBackground": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSBallMarker": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSBgClouds": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgCloudsFront": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgHills": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgHillsDesert": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgHillsLapland": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgMeadow": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgMeadowDesert": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgMeadowLapland": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgMountains": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgSky": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBgSkyNight": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSCannon": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "comment_epfJBd0Kh8": "",
+        "comment_lTo7b5iaWF": "",
+        "comment_oOOL8dKLzd": "",
+        "comment_ocJ2isAjIh": "",
+        "comment_u8jzPde0Ig": "",
+        "comment_xLd6GncfBA": "",
+        "is-valid": true,
+        "track_15BZ9lN9w7": {
+            "center_splitter": "AAAA/wAAAAEAAAADAAABLQAAAnAAAAEsAf////8BAAAAAQA=",
+            "main_splitter": "AAAA/wAAAAEAAAACAAABrwAAAfIB/////wEAAAACAA==",
+            "num_timelines": 7,
+            "timeline_0_node_id": "u8jzPde0Ig",
+            "timeline_0_self_id": "Uh2oGk79xK",
+            "timeline_1_node_id": "u8jzPde0Ig",
+            "timeline_1_self_id": "Uh2oGk79xK",
+            "timeline_2_node_id": "lTo7b5iaWF",
+            "timeline_2_self_id": "3DG83EIAIr",
+            "timeline_3_node_id": "xLd6GncfBA",
+            "timeline_3_self_id": "9UIZ5ILiYg",
+            "timeline_4_node_id": "epfJBd0Kh8",
+            "timeline_4_self_id": "IuahE9qITT",
+            "timeline_5_node_id": "oOOL8dKLzd",
+            "timeline_5_self_id": "Ri7LEx0zfR",
+            "timeline_6_node_id": "ocJ2isAjIh",
+            "timeline_6_self_id": "T0x1hFwamD",
+            "timeline_splitter": "AAAA/wAAAAEAAAACAAAA5QAAAQgB/////wEAAAACAA==",
+            "use_physics": true
+        }
+    },
+    "SSCannonBallScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSCannonBarrel": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSCannonBase": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSCannonBlast": {
+        "__tag_list": [
+        ],
+        "__version": 2,
+        "is-valid": true
+    },
+    "SSCannonBlastFx": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSCannonDestroyedMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSCannonMarker": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSCannonPanel": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSCannonPanelMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSCannonScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSCannonSmoke": {
+        "__tag_list": [
+        ],
+        "__version": 2,
+        "is-valid": true,
+        "local_emitter_h": 0.14,
+        "local_emitter_w": 0.14,
+        "local_emitter_x": 0.43,
+        "local_emitter_y": 0.43,
+        "material": "SSSmokeParticle",
+        "transform_height": 96,
+        "transform_rotation": 0,
+        "transform_width": 96,
+        "transform_xpos": 0,
+        "transform_ypos": 0
+    },
+    "SSCastleScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSCastleTiles": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSCpuHud": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSCpuPlayer": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true,
+        "problem": "Missing dependency 'SSCpuScript'"
+    },
+    "SSCpuScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSCreditsScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSCreditsUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSDebrisParticle": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSDirtBurst": {
+        "__tag_list": [
+        ],
+        "__version": 2,
+        "is-valid": true
+    },
+    "SSDirtBurstFx": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSFootDecor": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSFxBlamMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxBoomMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxCheckmateMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxComboMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxCrashMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxGameOverMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxKaboomMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxPassMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxSmashMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSFxWhamMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSGameOver": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSGameOverDimMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSGameOverTitleMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSHelpCastlesUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpEconomyUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpGoalUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpKeysUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpOfficeUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpShootingUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpTurnsUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHelpUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSHitDust": {
+        "__tag_list": [
+        ],
+        "__version": 2,
+        "is-valid": true
+    },
+    "SSHitDustFx": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSHitEffect": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSHitEffectScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSKing": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true,
+        "problem": "Missing dependency 'SSKingScript'"
+    },
+    "SSKingScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSKingsMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSLeaderHudMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSLeaderIconsMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMainMenuUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSMarkerArrowMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMenuBackground": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSMenuBgMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMenuClouds": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSMenuCloudsMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMenuEarth": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSMenuEarthMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMenuHint": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSMenuLeader": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSMenuPlateMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMenuScene": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSMenuScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSMenuShade": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSMenuShadeMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMenuTitle": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSMenuTitleMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSMousePointerMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNewsBanner": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSNewsFrameMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNewsFrontMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNightDimMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNightOverlay": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSOfficeScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSPlayerHud": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSPlayerHudMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSRevoltCrowd": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSRevoltPeopleMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSRightCannon": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "comment_1OjqyNvv8T": "",
+        "comment_5jCTpwofmZ": "",
+        "comment_TD3kRSX3iv": "",
+        "comment_XopDximxFM": "",
+        "comment_oWb3q2GuX9": "",
+        "comment_spSDMqEH4B": "",
+        "is-valid": true,
+        "track_ElULtm4UAW": {
+            "center_splitter": "AAAA/wAAAAEAAAADAAABLQAAAnAAAAEsAf////8BAAAAAQA=",
+            "main_splitter": "AAAA/wAAAAEAAAACAAABrwAAAfIB/////wEAAAACAA==",
+            "num_timelines": 7,
+            "timeline_0_node_id": "5jCTpwofmZ",
+            "timeline_0_self_id": "WuyvwYmuBA",
+            "timeline_1_node_id": "5jCTpwofmZ",
+            "timeline_1_self_id": "WuyvwYmuBA",
+            "timeline_2_node_id": "XopDximxFM",
+            "timeline_2_self_id": "eNP63G20sT",
+            "timeline_3_node_id": "spSDMqEH4B",
+            "timeline_3_self_id": "BOn03uh6WS",
+            "timeline_4_node_id": "oWb3q2GuX9",
+            "timeline_4_self_id": "6ZgedO7C2n",
+            "timeline_5_node_id": "1OjqyNvv8T",
+            "timeline_5_self_id": "nQC5oXUy83",
+            "timeline_6_node_id": "TD3kRSX3iv",
+            "timeline_6_self_id": "FZeeHPxCDX",
+            "timeline_splitter": "AAAA/wAAAAEAAAACAAAA5QAAAQgB/////wEAAAACAA==",
+            "use_physics": true
+        }
+    },
+    "SSRoadLeft": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSRoadLeftMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSRoadLeftMatDesert": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSRoadLeftMatLapland": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSRoadRight": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSRoadRightMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSRoadRightMatDesert": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSRoadRightMatLapland": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSShootingStar": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSShootingStarMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSShootingStarScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSShopPanelMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSShopUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSShotTrace": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSSmokeParticle": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSStBasils": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSStBasilsTiles": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSStairs": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSStairsMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSStairsMatDesert": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSStairsMatLapland": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSStatIconsMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSStrikeCrowd": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSStrikePeopleMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSSurrenderPanelMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSSurrenderScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSSurrenderUI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSTempleHeaven": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSTempleHeavenTiles": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSTerrainTiles": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSTerrainTilesDesert": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSTerrainTilesLapland": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSTileDebris": {
+        "__tag_list": [
+        ],
+        "__version": 2,
+        "is-valid": true
+    },
+    "SSTileDebrisFx": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSTraceDotMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSTraceMarkMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSTracePlateMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSTurku": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSTurkuTiles": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSUnrestTilesMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSWhiteHouse": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSWhiteHouseTiles": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSWindArrowsMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSWindIndicator": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSWindPanelMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSball_whoosh": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSbuy_balls": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSbuy_cannon": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSbuy_coin": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSbuy_powder": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSbuy_repair": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SScannon_hit": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSclick": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SScrowd_control": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSdefeat": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSdenied": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSdud": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSfx_cannon": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSfx_collapse": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSfx_combo": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSfx_king": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SShit_ground": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SShover": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSincome": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSking_death": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSmusic_game": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSmusic_menu": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "elem_SSmusic_menuSrc_pos_x": 0,
+        "elem_SSmusic_menuSrc_pos_y": 0,
+        "is-valid": true,
+        "mapping_count": 0
+    },
+    "SSno_ammo": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSoffice_close": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSoffice_open": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSrevolt_start": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSspin_tick": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSstinger_medved": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSstinger_panda": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSstinger_sisu": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSstinger_slam": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSstrike_start": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SStile_collapse": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSturn_change": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSvictory": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "Xg0GdRiaQU": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "jHHw9ya0A4": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "mdUIiaJH96": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "project": {
+        "application_html_page": "ws://html5/game.html",
+        "application_identifier": "GZMTIPzV058D",
+        "application_library_lin": "app://libGameEngine.so",
+        "application_library_wasm": "app://html5/GameEngine.wasm",
+        "application_library_win": "app://GameEngine.dll",
+        "application_name": "Summit Smash",
+        "application_version": "",
+        "audio_buffer_size": 20,
+        "audio_channels": "Stereo",
+        "audio_sample_rate": 44100,
+        "audio_sample_type": "Float32",
+        "canvas_fs_strategy": "SoftFullScreen",
+        "canvas_height": 768,
+        "canvas_mode": "Normal",
+        "canvas_width": 1024,
+        "clear_color": "4281486692",
+        "command_line_arguments": "",
+        "config_srgb": true,
+        "debug_draw": false,
+        "debug_font": "",
+        "debug_print_fps": false,
+        "debug_show_fps": false,
+        "debug_show_msg": false,
+        "default_mag_filter": "Linear",
+        "default_min_filter": "Trilinear",
+        "desktop_audio_io_strategy": "Automatic",
+        "enable_audio_pcm_caching": false,
+        "enable_physics": true,
+        "game_home": "${game-home}-dev",
+        "game_script": "ws://lua/game.lua",
+        "game_viewport_height": 768,
+        "game_viewport_width": 1024,
+        "grab_mouse": false,
+        "html5_developer_ui": false,
+        "html5_pointer_lock": true,
+        "loading_screen_font": "app://fonts/ethnocentric rg.otf",
+        "logging_debug": false,
+        "logging_error": false,
+        "logging_info": false,
+        "logging_warn": false,
+        "mouse_pointer_drawable": "_block_cursor",
+        "mouse_pointer_hotspot": {
+            "x": 0,
+            "y": 0
+        },
+        "mouse_pointer_material": "SSMousePointerMat",
+        "mouse_pointer_size": {
+            "x": 20,
+            "y": 20
+        },
+        "mouse_pointer_units": "Pixels",
+        "mouse_pointer_visible": true,
+        "multisample_sample_count": 4,
+        "num_position_iterations": 3,
+        "num_velocity_iterations": 8,
+        "phys_gravity_x": 0,
+        "phys_gravity_y": 10,
+        "phys_scale_x": 100,
+        "phys_scale_y": 100,
+        "preview_entity_script": "app://scripts/preview/entity.lua",
+        "preview_map_script": "app://scripts/preview/map.lua",
+        "preview_scene_script": "app://scripts/preview/scene.lua",
+        "preview_ui_script": "app://scripts/preview/ui.lua",
+        "save_window_geometry": false,
+        "ticks_per_second": 1,
+        "updates_per_second": 60,
+        "use_gamehost_process": true,
+        "wasm_audio_io_strategy": "Automatic",
+        "webgl_antialias": true,
+        "webgl_power_preference": "HighPerf",
+        "window_can_resize": true,
+        "window_cursor": false,
+        "window_has_border": true,
+        "window_height": 768,
+        "window_mode": "Windowed",
+        "window_vsync": false,
+        "window_width": 1024,
+        "working_folder": "${workspace}"
+    },
+    "workspace": {
+        "packing_param_combine_textures": true,
+        "packing_param_copy_html5": 1,
+        "packing_param_copy_native": 1,
+        "packing_param_delete_prev": true,
+        "packing_param_generate_html5": true,
+        "packing_param_generate_html5_filesys": true,
+        "packing_param_max_tex_height": "1024",
+        "packing_param_max_tex_width": "1024",
+        "packing_param_output_dir": "ws://dist",
+        "packing_param_pack_height": "1024",
+        "packing_param_pack_width": "1024",
+        "packing_param_resize_large_textures": true,
+        "packing_param_tex_padding": 2,
+        "packing_param_write_config": true,
+        "packing_param_write_content": true
+    },
+    "wzrf66musI": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "xsCBxO6rqd": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "comment_dvxQknYsNo": "",
+        "is-valid": true
+    }
+}

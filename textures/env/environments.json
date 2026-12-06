@@ -1,0 +1,96 @@
+{
+ "meadow": {
+  "title": "Meadow",
+  "dir": "textures",
+  "terrain": "textures/tiles/terrain.png",
+  "hills": "textures/background/bg_hills.png",
+  "meadow": "textures/background/bg_meadow.png",
+  "road_left": "textures/props/road_left.png",
+  "road_right": "textures/props/road_right.png",
+  "stairs": "textures/props/stairs.png",
+  "tints": {
+   "sky": [
+    0.8,
+    0.84,
+    0.93
+   ],
+   "mountains": [
+    0.74,
+    0.79,
+    0.9
+   ],
+   "hills": [
+    0.76,
+    0.82,
+    0.88
+   ],
+   "meadow": [
+    0.86,
+    0.9,
+    0.86
+   ]
+  }
+ },
+ "lapland": {
+  "title": "Lapland",
+  "terrain": "textures/env/lapland/terrain.png",
+  "hills": "textures/env/lapland/bg_hills.png",
+  "meadow": "textures/env/lapland/bg_meadow.png",
+  "road_left": "textures/env/lapland/road_left.png",
+  "road_right": "textures/env/lapland/road_right.png",
+  "stairs": "textures/env/lapland/stairs.png",
+  "tints": {
+   "sky": [
+    0.8,
+    0.84,
+    0.93
+   ],
+   "mountains": [
+    0.74,
+    0.79,
+    0.9
+   ],
+   "hills": [
+    0.8,
+    0.86,
+    0.95
+   ],
+   "meadow": [
+    0.94,
+    0.96,
+    1.0
+   ]
+  }
+ },
+ "desert": {
+  "title": "Desert",
+  "terrain": "textures/env/desert/terrain.png",
+  "hills": "textures/env/desert/bg_hills.png",
+  "meadow": "textures/env/desert/bg_meadow.png",
+  "road_left": "textures/env/desert/road_left.png",
+  "road_right": "textures/env/desert/road_right.png",
+  "stairs": "textures/env/desert/stairs.png",
+  "tints": {
+   "sky": [
+    0.8,
+    0.84,
+    0.93
+   ],
+   "mountains": [
+    0.74,
+    0.79,
+    0.9
+   ],
+   "hills": [
+    0.98,
+    0.9,
+    0.82
+   ],
+   "meadow": [
+    1.0,
+    0.97,
+    0.9
+   ]
+  }
+ }
+}

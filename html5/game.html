@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>SUMMIT SMASH</title>
+    <style>
+      /*
+        The page of Summit Smash: the game fills the browser window. The canvas keeps the 4:3 shape of the game, is centered and as big as fits the window and the empty
+        space around it is the dark page background (the letterbox). The picture is scaled with the nearest neighbour filter (image-rendering) so the pixel art stays
+        crisp. The size is set in the script at the end of the page (FitCanvas), which also snaps to a whole number of screen pixels per game pixel when that
+        costs little, since the pixel art looks the best that way.
+
+        !! The canvas *must not* have any border or padding, or the mouse coordinates will be wrong !!
+        The canvas has 2 sizes: the render target (the draw buffer, set by the engine from the game's settings) and the CSS size (the size on the page, set here).
+      */
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #101010;
+        font-family: arial;
+      }
+      #stage {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #canvas {
+        display: block;
+        border: 0px none;
+        padding: 0px;
+        margin: 0px;
+        background-color: black;
+        image-rendering: crisp-edges;   /* the fallbacks for the browsers that don't know 'pixelated' */
+        image-rendering: pixelated;
+        outline: none;
+      }
+
+      /* the loading screen: over the stage until the game has started */
+      #loading {
+        z-index: 10;            /* over the stage: a canvas that is sized before the game has started must not cover the spinner */
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: rgb(120, 120, 120);
+        font-weight: bold;
+        text-align: center;
+      }
+      #spinner {
+        height: 30px;
+        width: 30px;
+        margin: 0 0 12px 0;
+        padding: 0;
+        animation: rotation 0.8s linear infinite;
+        border-left: 5px solid rgb(235, 235, 235);
+        border-right: 5px solid rgb(235, 235, 235);
+        border-bottom: 5px solid rgb(235, 235, 235);
+        border-top: 5px solid rgb(120, 120, 120);
+        border-radius: 100%;
+        background-color: rgb(189, 215, 46);
+      }
+      @keyframes rotation {
+        from {transform: rotate(0deg);}
+        to {transform: rotate(360deg);}
+      }
+      #status {
+        font-size: 18px;
+        letter-spacing: 3px;
+        color: rgb(235, 200, 70);
+      }
+      #progress {
+        height: 20px;
+        width: 300px;
+        margin-top: 10px;
+      }
+      #goodbye, #error {
+        position: fixed;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-weight: bold;
+        color: rgb(120, 120, 120);
+      }
+      #goodbye { top: 45%; }
+      #error { top: 45%; color: darkred; font-size: large; }
+      a { color: rgb(120, 120, 120); }
+
+      div#developer-control-panel {
+        display: none;
+        border: 0px none;
+        padding: 0px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- The loading screen: the spinner, the status text and the progress bar. Hidden when the game has started (the canvas has got its size). -->
+    <div id="loading">
+      <div id="spinner"></div>
+      <div id="status">ASSEMBLING THE ARMIES...</div>
+      <progress value="0" max="100" id="progress" hidden=true></progress>
+    </div>
+
+    <!-- This content is initially hidden but shown after the game has exited. -->
+    <p id="goodbye" hidden=true>
+      Have a good day.<br>
+      If you want to play again refresh the page!</p>
+
+    <!-- This content is initially hidden but shown on error. -->
+    <p id="error" hidden=true>
+      Oops, there was an error. :(<br>
+      See JavaScript console for details.</p>
+
+    <!-- developer control panel with some UI to control the various engine debugging and logging flags (not shown) -->
+    <div id="developer-control-panel">
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-pause">Pause
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-show-fps">Show FPS
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-print-fps">Print FPS
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-dbg-draw">Debug Draw
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-dbg-msg">Debug Msg
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-log-debug">Log Debug
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-log-warn">Log Warn
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-log-info">Log Info
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-log-error">Log Error
+        <input type="checkbox" onclick='OnChkToggle(this);' id="chk-toggle-trace">Trace
+        <input type="button"   onclick='OnBtnTrace();'>Trace File
+    </div>
+
+    <!-- The canvas, the OpenGL ES render target. It starts with 0 width and height: the engine sets the size of the render target from the config of the game
+         when it has started and FitCanvas then sizes the canvas on the page. -->
+    <div id="stage">
+      <canvas id="canvas" width=0 height=0 oncontextmenu="event.preventDefault()" tabindex=-1 ></canvas>
+    </div>
+
+    <!-- https://github.com/eligrey/FileSaver.js -->
+    <script src="FileSaver.js"></script>
+
+    <script type='text/javascript'>
+      function OnChkToggle(chk) {
+          Module.ccall('gui_set_flag',
+            null,  // return
+            ['string', 'boolean'], // argument types
+            [chk.id, chk.checked]);
+      }
+      function OnBtnTrace() {
+        var data = FS.readFile('/trace.json', {encoding: 'binary'});
+        var blob = new Blob([data.buffer], {type: "text/plain;charset=utf-8"});
+        saveAs(blob, "trace.json");
+      }
+
+      var statusElement = document.getElementById('status');
+      var progressElement = document.getElementById('progress');
+      var spinnerElement = document.getElementById('spinner');
+      var errorElement = document.getElementById('error');
+
+      var Module = {
+
+        preRun: [],
+        postRun: [],
+        print: (function() {
+          return function(text) {
+            text = Array.prototype.slice.call(arguments).join(' ');
+            console.log(text);
+          };
+        })(),
+
+        printErr: function(text) {
+          text = Array.prototype.slice.call(arguments).join(' ');
+          console.error(text);
+        },
+
+        canvas: (function() {
+          var canvas = document.getElementById('canvas');
+          // As a default initial behavior, pop up an alert when WebGL context is lost. To make your
+          // application robust, you may want to override this behavior before shipping!
+          // See http://www.khronos.org/registry/webgl/specs/latest/1.0/#5.15.2
+          canvas.addEventListener("webglcontextlost", function(e) { alert('WebGL context lost. You will need to reload the page.'); e.preventDefault(); }, false);
+          return canvas;
+        })(),
+
+        setStatus: function(text) {
+          if (!Module.setStatus.last) Module.setStatus.last = { time: Date.now(), text: '' };
+          if (text === Module.setStatus.last.text) return;
+          var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+          var now = Date.now();
+          if (m && now - Module.setStatus.last.time < 30) return; // if this is a progress update, skip it if too soon
+          Module.setStatus.last.time = now;
+          Module.setStatus.last.text = text;
+          if (m) {
+            text = m[1];
+            progressElement.value = parseInt(m[2])*100;
+            progressElement.max = parseInt(m[4])*100;
+            progressElement.hidden = false;
+            spinnerElement.hidden = false;
+          } else {
+            progressElement.value = null;
+            progressElement.max = null;
+            progressElement.hidden = true;
+            if (!text) spinnerElement.style.display = 'none';
+          }
+          statusElement.innerHTML = text;
+        },
+
+        totalDependencies: 0,
+
+        monitorRunDependencies: function(remaining) {
+          // initialize total on first call.
+          this.totalDependencies = Math.max(this.totalDependencies, remaining);
+          if (remaining == 0) {
+            Module.setStatus('TO ARMS!');
+          } else {
+            var current = this.totalDependencies - remaining;
+            var total   = this.totalDependencies;
+            Module.setStatus('ASSEMBLING THE ARMIES ... (' + current + '/' + total + ')');
+          }
+        }
+      };
+
+      Module.setStatus('ASSEMBLING THE ARMIES...');
+
+      window.onerror = function(event) {
+        // TODO: do not warn on ok events like simulating an infinite loop or exitStatus
+        spinnerElement.style.display = 'none';
+        statusElement.style.display  = 'none';
+        errorElement.hidden  = false;
+
+        Module.setStatus = function(text) {
+          console.log('Module status call after exception.');
+          console.log(text);
+        };
+      };
+    </script>
+
+    <script type='text/javascript'>
+      // Fit the canvas to the browser window (see the notes in the style). The canvas has the aspect ratio of its render target  and the CSS size is set here, in the units of the page. A game pixel (a pixel of the render target) is scaled to a whole number
+      // of screen pixels when the whole number is within kSnap of the size that fits (otherwise the pixel art would be shown with some pixels wider than others).
+      (function() {
+        var canvas  = document.getElementById('canvas');
+        var loading = document.getElementById('loading');
+        var kSnap   = 0.12; // how much smaller than the fit the snapped size may be (a part of the fit)
+        var started = false;
+
+        function FitCanvas() {
+          var width  = canvas.width;
+          var height = canvas.height;
+          if (width > 0 && height > 0 && !started) {
+            started = true;
+            loading.style.display = 'none';
+          }
+          if (width == 0 || height == 0) {
+            return; // the engine has not set the size of the render target yet: the canvas stays empty (0 x 0) and the loading screen is shown
+          }
+          var dpr    = window.devicePixelRatio || 1.0;
+          var fit    = Math.min(window.innerWidth / width, window.innerHeight / height); // the scale (CSS pixels per game pixel) that fits
+          var device = fit * dpr;                                                       // the same in the screen pixels
+          var whole  = Math.floor(device + 0.0001);
+          var scale  = fit;
+          if (whole >= 1 && whole >= device * (1.0 - kSnap)) {
+            scale = whole / dpr;
+          }
+          // the style is set 'important' since the engine can set a CSS size of its own to the canvas
+          canvas.style.setProperty('width',  Math.floor(width  * scale * dpr) / dpr + 'px', 'important');
+          canvas.style.setProperty('height', Math.floor(height * scale * dpr) / dpr + 'px', 'important');
+        }
+        window.addEventListener('resize', FitCanvas);
+        document.addEventListener('fullscreenchange', FitCanvas);
+        // the size of the render target is set by the engine when it has started (and can change): follow it
+        setInterval(FitCanvas, 250);
+        FitCanvas();
+      })();
+    </script>
+    <script       type="text/javascript" src="FILESYSTEM.js"></script>
+    <script async type="text/javascript" src="GameEngine.js"></script>
+  </body>
+</html>
+
+
