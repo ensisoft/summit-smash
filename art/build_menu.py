@@ -7,8 +7,8 @@
   textures/menu/title_menu.png the title (build_title.py)
 
 The scene: Background, MenuEarth (a 3D sphere; the texture scrolls, which is the spin of the earth, and the script turns the earth to the country of the
-selected leader with AdjustMaterialTime), EarthShade, MenuTitle, MenuLeader0 .. 3 (the animated icons of the leaders on an arc under the earth, with their
-names) and MenuMarker (the gold arrow of the cannons above the selected leader). The UI 'Main Menu' has the PLAY and QUIT buttons.
+selected leader with AdjustMaterialTime), EarthShade, MenuTitle, MenuLeader0 .. 4 (the animated icons of the leaders on an arc under the earth, with their
+names; the one that is chosen is bigger and gold, there is no marker). The UI 'Main Menu' has the PLAY and QUIT buttons.
 
 usage: build_menu.py <baller-dir> <out-json>
 """
@@ -22,9 +22,10 @@ W, H = 1024, 768
 EARTH_CENTRE = (512.0, 430.0)
 EARTH_SIZE = 260.0
 ARC_R = 225.0                                    # the leaders are all at the same distance from the centre of the earth, on an arc under it
-ARC_ANGLES = [191.0, 147.0, 33.0, -11.0]        # degrees, 0 is to the right, 90 is down: the leaders from the left to the right on the arc under the earth
-LEADERS = ['Eagle', 'Bear', 'Panda', 'Moose']
-NAMES = ['UNCLE SLAM', 'TSAR MEDVED', 'CHAIRMAN PANDA', 'MARSHAL SISU']
+ARC_ANGLES = [191.0, 152.0, 90.0, 28.0, -11.0]  # degrees, 0 is to the right, 90 is down: the leaders from the left to the right on the arc under the earth
+ARC_RADII = [ARC_R, ARC_R, 195.0, ARC_R, ARC_R]   # the one in the middle (at the bottom) is a bit closer to the earth: there is the hint of the keys under it
+LEADERS = ['Eagle', 'Bear', 'Cat', 'Panda', 'Moose']
+NAMES = ['UNCLE SLAM', 'TSAR MEDVED', 'SHAH SAFFRON', 'CHAIRMAN PANDA', 'MARSHAL SISU']
 ICON = 20
 ICON_SCALE = 5                                   # units per art px of the leader icons
 BACKGROUND = os.environ.get('MENU_BG', 'hall')   # 'dusk' (option A), 'game' (option B: the backdrop of the game) or 'hall' (option C: the world summit hall)
@@ -226,6 +227,10 @@ def make_background_hall(path):
                     c = (200, 40, 52) if (yy // 2) % 2 == 0 else (244, 244, 248)
                     if xx < 7 and yy < 12: c = (40, 60, 140); c = (244, 244, 248) if (xx % 2 == 1 and yy % 3 == 1) else c
                 elif kind == 'ru': c = (244, 244, 248) if yy < 8 else ((40, 80, 180) if yy < 16 else (210, 40, 48))
+                elif kind == 'ir':                                                   # green, white, red and a small red emblem in the middle
+                    c = (36, 140, 70) if yy < 8 else ((244, 244, 248) if yy < 16 else (210, 40, 48))
+                    if 6 <= xx <= 7 and 10 <= yy <= 13 or (xx in (5, 8) and yy in (11, 12)): c = (210, 40, 48)
+                    if yy in (7, 16) and xx % 2 == 0: c = (244, 244, 248)                   # the white border marks of the stripes
                 elif kind == 'cn':
                     c = (206, 36, 40)
                     if (2 <= xx <= 5 and 3 <= yy <= 6) or (3 <= xx <= 4 and 2 <= yy <= 7): c = (255, 222, 60)
@@ -236,7 +241,7 @@ def make_background_hall(path):
                 if xx % 5 == 4: c = tuple(int(v * 0.88) for v in c)                      # the folds of the cloth
                 im.putpixel((x + xx, top + yy), c + (255,))
         d.polygon([(x, top + fh), (x + fw - 1, top + fh), (x + fw // 2, top + fh + 3)], fill=(150, 112, 40))
-    for x, kind in ((8, 'us'), (30, 'ru'), (w - 46, 'cn'), (w - 22, 'fi')): flag(x, kind)
+    for x, kind in ((4, 'us'), (22, 'ru'), (40, 'ir'), (w - 46, 'cn'), (w - 22, 'fi')): flag(x, kind)
     im = im.resize((W, H), Image.NEAREST); im.save(path)
 
 def make_clouds(path):
@@ -369,10 +374,10 @@ def build(d, out):
     node('MenuScnShade01', 'EarthShade', 'SSMenuShade', EARTH_CENTRE, 2)
     node('MenuScnTitle01', 'MenuTitle', 'SSMenuTitle', (W / 2.0, 18.0 + th / 2.0), 2)
     for k, angle in enumerate(ARC_ANGLES):
-        pos = (EARTH_CENTRE[0] + ARC_R * math.cos(math.radians(angle)), EARTH_CENTRE[1] + ARC_R * math.sin(math.radians(angle)))
+        r = ARC_RADII[k]
+        pos = (EARTH_CENTRE[0] + r * math.cos(math.radians(angle)), EARTH_CENTRE[1] + r * math.sin(math.radians(angle)))
         node('MenuScnLdr%d0001' % k, 'MenuLeader%d' % k, 'SSMenuLeader', pos, 2)
     node('MenuScnHint0001', 'MenuHint', 'SSMenuHint', (W / 2.0, 742.0), 4)
-    node('MenuScnMarker01', 'MenuMarker', 'SSCannonMarker', (W / 2.0, -300.0), 3)
     scene['nodes'] = scene_nodes
     scene['render_tree'] = {'children': [{'node': {'id': n['id']}} for n in scene_nodes], 'node': None}
 

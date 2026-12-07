@@ -1,5 +1,5 @@
 --
--- Castle script. Shared by the castle entities (the White House, St. Basil's Cathedral and the Temple of Heaven).
+-- Castle script. Shared by the castle entities (the White House, St. Basil's Cathedral, the Temple of Heaven, Turku Castle and Persepolis).
 --
 -- The castle is made of tile nodes (named 'tile r<row> c<col>', 12 x 9 tiles of 16 units, the root of the castle is at the
 -- bottom centre). Every tile has a damage level: 0 intact, 1 cracked and scorched, 2 crumbling and 3 destroyed. The cannon balls
@@ -58,7 +58,8 @@ local kKingKillDamageByCastle = {
     ['White House'] = 18,
     ["St. Basil's Cathedral"] = 1,
     ['Temple of Heaven'] = 6,
-    ['Turku Castle'] = 6
+    ['Turku Castle'] = 6,
+    ['Persepolis'] = 6
 }
 
 -- The effects of a hit are entities that are spawned at the hit and emit their particles right away. The particle

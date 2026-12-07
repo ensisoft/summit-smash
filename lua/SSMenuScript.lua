@@ -8,12 +8,13 @@
 -- the scroll offset is velocity * material time. The script keeps its own count of the time: the time that the earth has been running plus what was
 -- added to turn it.
 --
--- The chosen leader is stored in the game state ('player_leader': 'Eagle', 'Bear', 'Panda' or 'Moose') for the game scene.
+-- The chosen leader is stored in the game state ('player_leader': 'Eagle', 'Bear', 'Cat', 'Panda' or 'Moose') for the game scene.
 --
 
 local kLeaders = {
     { map = 'Eagle', name = 'UNCLE SLAM',     lon = -98.0 },  -- the United States
     { map = 'Bear',  name = 'TSAR MEDVED',    lon = 90.0 },   -- Russia
+    { map = 'Cat',   name = 'SHAH SAFFRON',   lon = 53.0 },   -- Iran
     { map = 'Panda', name = 'CHAIRMAN PANDA', lon = 104.0 },  -- China
     { map = 'Moose', name = 'MARSHAL SISU',   lon = 26.0 },   -- Finland
 }
@@ -29,7 +30,6 @@ local gSelected = 1
 local gEarthDrawable = nil
 local gEarthTime = 0.0          -- the material time of the earth, as the script counts it
 local gTurn = nil               -- the turn of the earth to a country: { extra = seconds of material time to add, time = seconds passed, length = seconds }
-local gMarker = nil
 local gLeaders = {}             -- by index: { entity =, root =, base_x =, base_y =, scale =, name = text item }
 local gTime = 0.0
 local gStarting = false
@@ -77,26 +77,12 @@ local function UpdateEarth(dt)
     gEarthDrawable:AdjustMaterialTime(gEarthTime)
 end
 
-local function MoveMarker(index, instant)
-    local leader = gLeaders[index]
-    -- the marker root is at the foot of the arrow: the arrow is above the icon
-    local x, y = leader.base_x, leader.base_y - 14.0 - (kSelectedScale - 1.0) * 50.0
-    local root = gMarker:GetNode(0)
-    if instant then
-        root:SetTranslation(x, y)
-        return
-    end
-    local animation = gMarker:CreateTranslationAnimation(root, glm.vec2:new(x, y), 'EaseOutCubic', 'Absolute', 0.25, 0.0)
-    gMarker:PlayAnimation(animation)
-end
-
 local function Select(index, silent)
     index = math.max(1, math.min(#kLeaders, index))
     if index == gSelected then
         return
     end
     gSelected = index
-    MoveMarker(index, false)
     TurnEarthTo(index, false)
     if not silent then
         Audio:PlaySoundEffect('hover')
@@ -120,7 +106,6 @@ function BeginPlay(scene, map)
     gSelected = 1
     gTime, gEarthTime, gTurn, gStarting = 0.0, 0.0, nil, false
     gEarthDrawable = scene:FindEntity('MenuEarth'):FindNode('Earth'):GetDrawable()
-    gMarker = scene:FindEntity('MenuMarker')
     gLeaders = {}
     for k, leader in ipairs(kLeaders) do
         local entity = scene:FindEntity('MenuLeader' .. (k - 1))
@@ -133,7 +118,6 @@ function BeginPlay(scene, map)
         gLeaders[k] = { entity = entity, root = entity:GetNode(0), base_x = pos.x, base_y = pos.y, scale = 1.0, name = name }
     end
     TurnEarthTo(1, true)
-    MoveMarker(1, true)
     Audio:PlayMusic('music_menu')
     Audio:SetMusicEffect('music_menu', 'FadeIn', 1500)
 end

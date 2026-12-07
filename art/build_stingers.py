@@ -5,6 +5,7 @@
   sounds/stinger_medved.ogg  Tsar Medved     a minor key brass march in D minor with stomping drums and a balalaika tremolo (112 bpm)
   sounds/stinger_panda.ogg   Chairman Panda  a plucked D major pentatonic line (guzheng like) after a gong
   sounds/stinger_sisu.ogg    Marshal Sisu    an original hard rock stinger: a palm muted riff in A minor, power chord stabs and a big choir chord on A major with a crash
+  sounds/stinger_shah.ogg    Shah Saffron    a hammered dulcimer line on a Hijaz scale (D Eb F# G A) over a drone and a frame drum, and a meow at the end
 
 and the audio graphs (a FileSource for each, with all the arguments) in the import JSON, named stinger_slam, stinger_medved, stinger_panda and
 stinger_sisu. Everything is synthesized with numpy (additive brass, Karplus-Strong plucks, simple drums, a small reverb) and encoded with ffmpeg.
@@ -227,9 +228,37 @@ def sisu(out_dir):
     m.add(lowpass(brass(midi(33), 2.5, vib=0.0, bright=0.6), 600), t_big, gain=1.0)             # the bass: A1
     return finish(m, 'stinger_sisu', out_dir, fade=0.8)
 
+def meow(dur=0.55):
+    """A synthesized meow: a voice that glides up and down (a sawtooth with a few harmonics), with a nasal wobble."""
+    n = int(dur * SR); t = np.arange(n) / SR; u = t / dur
+    f0 = 430.0 + 520.0 * np.sin(np.pi * np.clip(u * 1.1, 0, 1)) ** 0.8 - 120.0 * u
+    phase = 2 * np.pi * np.cumsum(f0 + 6.0 * np.sin(2 * np.pi * 30 * t)) / SR
+    sig = sum(np.sin(k * phase) / k for k in range(1, 9))
+    sig *= 0.65 + 0.35 * np.sin(2 * np.pi * 7 * t)                       # the wobble
+    sig *= adsr(n, 0.06, 0.1, 0.8, 0.22)
+    return lowpass(sig, 3600) * 0.9
+
+def shah(out_dir):
+    """A hammered dulcimer line on the Hijaz scale (D Eb F# G A Bb C), a drone, a frame drum, and a meow."""
+    gap = 0.2
+    notes = [74, 75, 78, 79, 81, 79, 78, 75, 74, 75, 74]
+    m = Mix(len(notes) * gap + 2.6)
+    m.add(pluck(midi(50), 2.8, damping=0.9985, bright=0.5), 0.0, gain=0.7)        # the drone
+    m.add(pluck(midi(57), 2.8, damping=0.9985, bright=0.5), 0.05, gain=0.45)
+    for i, nt in enumerate(notes):
+        t = 0.15 + i * gap
+        for k, off in enumerate((0.0, 0.012)):                                    # a dulcimer is hit with two mallets
+            m.add(pluck(midi(nt), 1.0, damping=0.996, bright=0.95), t + off, pan=(-0.3 if k == 0 else 0.3), gain=0.55)
+        if i % 4 == 0: m.add(kick(), t, gain=0.7)                                 # dum
+        elif i % 4 == 2: m.add(hat(), t, gain=0.5)                                # tek
+    end = 0.15 + len(notes) * gap
+    m.add(kick(), end, gain=0.8)
+    m.add(meow(), end + 0.1, gain=0.8)
+    return finish(m, 'stinger_shah', out_dir, fade=0.5)
+
 def main(d, out):
     sounds = os.path.join(d, 'sounds')
-    files = [slam(sounds), medved(sounds), panda(sounds), sisu(sounds)]
+    files = [slam(sounds), medved(sounds), panda(sounds), sisu(sounds), shah(sounds)]
     graphs = []
     for f in files:
         name = os.path.splitext(os.path.basename(f))[0]

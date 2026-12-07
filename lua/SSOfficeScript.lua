@@ -19,7 +19,7 @@ local kBuySounds = {
 
 -- The widgets that make a sound when the pointer comes over them.
 local kHoverWidgets = {
-    buy_powder = true, buy_balls = true, buy_cannon = true, buy_repair = true, buy_crowd = true, close = true, tax = true,
+    buy_powder = true, buy_balls = true, buy_cannon = true, buy_repair = true, buy_crowd = true, close = true, tax = true, nuke = true,
 }
 
 function OnUIOpen(ui)
@@ -38,6 +38,8 @@ function OnUIAction(ui, action)
         Audio:PlaySoundEffect(sound)
     elseif action.name == 'close' and action.type == 'ButtonPress' then
         Audio:PlaySoundEffect('click')
+    elseif action.name == 'nuke' and action.type == 'ButtonPress' then
+        Audio:PlaySoundEffect('denied') -- (a warning buzz for every press of the red button)
     elseif action.name == 'tax' and action.type == 'ValueChange' then
         Audio:PlaySoundEffect('spin_tick')
     end

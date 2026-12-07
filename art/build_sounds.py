@@ -19,6 +19,8 @@ They're a starting point: replace the files (same names) with real sounds later 
   music_menu      the music of the menu (a loop)
   cannon_fire     a cannon fires                                        cannon_hit      a ball hits a cannon (clang and crunch)
   cannon_hit_wall a ball hits the wall of a castle (stone)
+  rumble          the mountain crumbles (a landslide: a deep rumble with rolling rocks)
+  nuke_whistle    the nuclear bomb falls        nuke_blast  the nuclear explosion        tv_static  the noise of a TV that lost its signal (a loop)
 
 The audio graphs have the name of the file (a FileSource with all the arguments: a graph without type and loops crashes the audio thread). The
 music graphs loop. The graphs cannon_fire and cannon_hit_wall keep the ids of the graphs that the editor made for the first sounds (downloaded files, since
@@ -95,6 +97,66 @@ def tile_collapse(o):
         m.add(band(noise(0.06, 55.0), 700, 3500) * 2.0, t, pan=rng.uniform(-0.6, 0.6), gain=rng.uniform(0.4, 1.0) * (1.0 - t / 1.6))
         t += rng.uniform(0.01, 0.045) * (1 + t * 1.5)
     return render(m, 'tile_collapse', o, wet=0.15)
+
+@sound
+def rumble(o):
+    """The mountain crumbles: a deep rumble that swells, shakes (a slow tremolo) and dies down, with rocks rolling down in it and a few heavy thuds."""
+    dur = 2.8
+    m = Mix(dur + 0.4)
+    n = int(dur * SR); t = np.arange(n) / SR
+    env = np.minimum(1.0, t / 0.35) * np.exp(-np.maximum(0.0, t - 1.5) * 1.6)               # swells in, holds, dies down
+    shake = 0.72 + 0.28 * np.sin(2 * np.pi * 9.0 * t + 0.6 * np.sin(2 * np.pi * 1.3 * t))     # the shaking
+    body = lowpass(noise(dur, 0.0), 110) * 4.2 + np.sin(2 * np.pi * (36 + 5 * np.sin(2 * np.pi * 0.7 * t)) * t) * 0.9
+    m.add(body * env * shake, 0.0)
+    m.add(lowpass(noise(dur, 0.0), 420) * 1.6 * env * shake, 0.0)
+    tt = 0.15
+    while tt < 2.3:                                                                          # the rocks rolling down
+        m.add(band(noise(0.07, 45.0), 500, 3000) * 1.6, tt, pan=rng.uniform(-0.7, 0.7), gain=rng.uniform(0.3, 1.0) * np.exp(-max(0.0, tt - 1.3) * 1.5))
+        tt += rng.uniform(0.012, 0.06)
+    for when in (0.05, 0.62, 1.15):                                                          # the heavy thuds
+        k = int(0.45 * SR); kt = np.arange(k) / SR
+        m.add(np.sin(2 * np.pi * np.cumsum(55 + 70 * np.exp(-kt * 14)) / SR) * np.exp(-kt * 6.0) * 1.1, when)
+    return render(m, 'rumble', o, wet=0.2, fade=0.3)
+
+@sound
+def nuke_whistle(o):
+    """The nuclear bomb falls: a whistle that gets shriller and louder as it comes down, with a rushing of air."""
+    dur = 1.5
+    m = Mix(dur + 0.2)
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = 700.0 + 1900.0 * (t / dur) ** 1.6                                                     # the pitch rises
+    whistle = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR) * 0.18
+    env = (t / dur) ** 1.4 * np.minimum(1.0, (dur - t) / 0.03)
+    m.add(whistle * env * 0.8, 0.0)
+    m.add(sweep_noise(dur, 400, 5000) * 0.7 * env, 0.0)
+    return render(m, 'nuke_whistle', o, fade=0.02)
+
+@sound
+def nuke_blast(o):
+    """The nuclear explosion: a huge boom with a crack, a deep rumble that rolls on for seconds and a long tail."""
+    dur = 6.0
+    m = Mix(dur + 0.6)
+    n = int(dur * SR); t = np.arange(n) / SR
+    m.add(np.sin(2 * np.pi * np.cumsum(90.0 * np.exp(-t * 0.9) + 22.0) / SR) * np.exp(-t * 0.55) * 1.6, 0.0)           # the sub boom
+    m.add(lowpass(noise(dur, 0.45), 160) * 4.0, 0.0)                                                                 # the rumble
+    m.add(lowpass(noise(2.5, 1.4), 900) * 2.6, 0.0)                                                                  # the roar
+    m.add(noise(0.5, 14.0) * 1.6, 0.0)                                                                               # the crack
+    tt = 0.3
+    while tt < 4.5:                                                                                                  # debris falling
+        m.add(band(noise(0.08, 45.0), 400, 3000) * 1.4, tt, pan=rng.uniform(-0.8, 0.8), gain=rng.uniform(0.2, 0.8) * np.exp(-tt * 0.5))
+        tt += rng.uniform(0.02, 0.12)
+    return render(m, 'nuke_blast', o, wet=0.35, fade=0.6, peak=0.9)
+
+@sound
+def tv_static(o):
+    """The noise of a TV broadcast that has been cut off: hiss with a little hum. It loops (one second)."""
+    dur = 1.0
+    m = Mix(dur)
+    n = int(dur * SR); t = np.arange(n) / SR
+    hiss = rng.uniform(-1, 1, n) * 0.55 + band(rng.uniform(-1, 1, n), 2000, 7000) * 0.5
+    hum = np.sin(2 * np.pi * 50.0 * t) * 0.05 + np.sin(2 * np.pi * 15734.0 * t) * 0.025   # the mains hum and the line frequency of a TV
+    m.add(hiss + hum, 0.0)
+    return render(m, 'tv_static', o, fade=0.0, peak=0.5)
 
 def _sting(o, name, notes, length, extra=None, peak=0.7):
     m = Mix(length + 0.6)
@@ -395,7 +457,7 @@ def cannon_hit_wall(o):
         m.add(band(noise(0.05, 70.0), 900, 4500) * 1.6, 0.04 + k * 0.05 + rng.uniform(0, 0.03), pan=rng.uniform(-0.6, 0.6), gain=1.0 - k * 0.08)
     return render(m, 'cannon_hit_wall', o, wet=0.15, fade=0.25)
 
-LOOPING = ('music_game', 'music_menu')
+LOOPING = ('music_game', 'music_menu', 'tv_static')
 # the ids of the graphs that were there before the sounds were generated: (the graph, its FileSource)
 KEEP_IDS = {'cannon_fire': ('jHHw9ya0A4', '86PS5fzfNY'), 'cannon_hit_wall': ('mdUIiaJH96', 'oaLQzwyL5o')}
 

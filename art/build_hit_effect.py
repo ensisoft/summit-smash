@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_title
 
 # the words of lua/effects.lua (the key of a word is the word without the punctuation, a space is an underscore) and the amount of cracks of the blocks
-WORDS = [('CRASH', 0.10), ('SMASH', 0.25), ('WHAM', 0.12), ('COMBO', 0.10), ('BOOM', 0.20), ('KABOOM', 0.25), ('BLAM', 0.20), ('CHECKMATE', 0.15), ('GAME OVER', 0.15), ('PASS', 0.12)]
+WORDS = [('CRASH', 0.10), ('SMASH', 0.25), ('WHAM', 0.12), ('COMBO', 0.10), ('BOOM', 0.20), ('KABOOM', 0.25), ('BLAM', 0.20), ('CHECKMATE', 0.15), ('GAME OVER', 0.15), ('PASS', 0.12), ('RUMBLE RUMBLE', 0.30)]
 BLOCK, PAD = 4, 14
 
 COUNT_BOX = (300, 44)       # the number of tiles of a combo, under the word

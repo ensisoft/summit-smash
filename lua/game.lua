@@ -3,6 +3,8 @@
 local Economy = require('ws://lua/economy.lua')
 -- The hit effects (the text that slams into the screen after a shot), see effects.lua.
 local Effects = require('ws://lua/effects.lua')
+local Nuke = require('ws://lua/nuke.lua')
+require('app://scripts/utility/camera.lua') -- Camera.Shake / Camera.Update (the shake of a big hit)
 
 -- The player's cannons are controlled with the keyboard:
 -- The player does not choose the cannon: the cannon slots take turns, from the left to the right. A slot whose cannon has been destroyed still has its
@@ -78,6 +80,8 @@ local kHeadlines = {
     'CHAIRMAN PANDA DENIES WINNIE THE POOH ALLEGATIONS',
     'MARSHAL SISU: PEACE TALKS ONLY IN THE SAUNA, BRING A TOWEL',
     'MARSHAL SISU DENIES ANY LOSS, CLAIMS RETREAT WAS A SAUNA BREAK',
+    'SHAH SAFFRON PROMISES A FLYING CARPET FOR EVERY CITIZEN',
+    'SHAH SAFFRON DENIES HAVING NINE LIVES',
     'GFX CEO ON STAGE: THE MORE CANNONS YOU BUY, THE MORE YOU SAVE',
     'EXPERTS AGREE: BOTH SIDES ARE WINNING',
     "UNCLE SLAM SAYS 'TARIFF' IS MY FAVOURITE WORD",
@@ -128,18 +132,26 @@ local kLeaders = {
         tax = 25,
         brutality = 0.3,
         cannons = { 'SAMPO', 'SISU', 'KARJALA' }
+    },
+    ['Persepolis'] = {
+        name = 'SHAH SAFFRON',
+        map = 'Cat',
+        tax = 20,
+        brutality = 0.5,
+        cannons = { 'HORMUZ', 'FLYING CARPET', 'PALESTINE' }
     }
 }
 local kLeaderMaps = {
     'Eagle',
     'Bear',
     'Panda',
-    'Moose'
+    'Moose',
+    'Cat'
 } -- the icon nodes of the leader HUDs are named 'Icon' + one of these
 
 -- The castles. The game scene has the castle of every leader ('Castle_<map>'). At the start of the game the sides are chosen: the player
 -- plays the leader that was chosen in the menu (State 'player_leader', Uncle Slam if the game scene is played without the menu) and the CPU plays
--- one of the other three, picked at random. The castles of the two others are killed. The instance names of the castles of the sides are in the state
+-- one of the others, picked at random. The castles of the rest are killed. The instance names of the castles of the sides are in the state
 -- ('player_castle', 'cpu_castle') for all the scripts: use GetCastleName(side) (the side is 'player' or 'cpu'), the cannons are always
 -- 'Player_Cannon_<n>' and 'Cpu_Cannon_<n>'.
 local gHud = nil
@@ -684,7 +696,7 @@ local function UpdateNews(dt)
     if gNews == nil then
         return
     end
-    if gCaption ~= nil then
+    if gCaption ~= nil and not gCaption.locked then
         gCaption.timer = gCaption.timer + dt
         if gCaption.timer >= kCaptionCycleTime then
             gCaption.timer = 0.0
@@ -1089,6 +1101,7 @@ function LoadGame()
     Game:DebugPrint('LoadGame called.')
     -- the map is 1024 x 768 units, the map origin (top left) is at the scene origin.
     Game:SetViewport(0, 0, 1024, 768)
+    Camera.SetViewport(base.FRect:new(0.0, 0.0, 1024.0, 768.0))
     return true
 end
 
@@ -1288,9 +1301,14 @@ end
 -- What the shot that is in the air has done so far: the tiles that collapsed (and where the ball hit), the cannons that were destroyed (and where), the
 -- king. When the ball is gone the game shows the effect of the biggest thing (Effects.Pick).
 local gShot = { tiles = 0, cannons = 0, king = false }
-local gShakeTime = 0.0 -- the screen shake of a big hit
+local gShake = { rumble_seen = 0.0 } -- the last crumble of the mountain that was shown
+-- The screen shake of a big hit: Camera.Shake in 'jitter' mode (it only gives the shaken viewport) with its offset applied to the camera position, not the viewport:
+-- the news banner is in camera space and stays still (the broadcast is from far away) while the world shakes.
+function gShake.Screen(amp, time)
+    -- (0, 0) stops the shake: the screen is still (the noise of the broadcast, see nuke.lua)
+    Camera.Shake(glm.vec2:new(amp, amp), time, 0, 'jitter')
+end
 local gDelayedSounds = {} -- sounds that are played after a delay: { time = seconds left, name = audio graph }
-local gShakeAmp = 0
 local function ResetShot()
     gShot = { tiles = 0, cannons = 0, king = false }
 end
@@ -1330,6 +1348,30 @@ function NightSky.Update(dt)
     local star = gScene:SpawnEntity('Shooting Star', { pos = glm.vec2:new(x, y), layer = 0 }) -- (the render layer of the background: behind the mountains)
     if star ~= nil then
         CallMethod(star, 'Setup', x + 0.0, y + 0.0, dx, dy, util.Random(520, 760) + 0.0, util.Random(8, 14) / 10.0, util.Random(8, 13) / 10.0)
+    end
+end
+
+-- The birds of the day (in the NightSky table: Lua's limit of locals): now and then (every 25 - 50 seconds) a small flock (the entity 'Bird Flock') flaps across the sky in the
+-- background, in the direction of the wind and a little faster when it blows hard: the day counterpart of the shooting star.
+NightSky.day_timer = 12.0
+function NightSky.UpdateDay(dt)
+    if gScene == nil or State:GetValue('time_of_day', 'day') == 'night' then
+        return
+    end
+    NightSky.day_timer = NightSky.day_timer - dt
+    if NightSky.day_timer > 0.0 then
+        return
+    end
+    NightSky.day_timer = util.Random(25, 50) + 0.0
+    if ClassLib:FindEntityClass('Bird Flock') == nil then
+        return
+    end
+    local wind = State:GetValue('wind', 0.0)
+    local dir = (wind > 0.5) and 1.0 or ((wind < -0.5) and -1.0 or ((util.Random(0, 1) == 0) and 1.0 or -1.0))
+    local flock = gScene:SpawnEntity('Bird Flock', { pos = glm.vec2:new(0.0, 0.0), layer = 0 })  -- (the render layer of the background: behind the mountains)
+    if flock ~= nil then
+        local size = util.Random(65, 105) / 100.0
+        CallMethod(flock, 'Setup', util.Random(110, 250) + 0.0, dir, 55.0 + math.min(45.0, math.abs(wind)) + util.Random(0, 20), util.Random(3, 7), size)
     end
 end
 
@@ -1401,7 +1443,7 @@ local function ResolveShot(side)
         Say(side, effect.line) -- the leader says it: the caption of its HUD
     end
     if effect.shake.amp > 0 then
-        gShakeAmp, gShakeTime = effect.shake.amp, effect.shake.time
+        gShake.Screen(effect.shake.amp, effect.shake.time)
     end
     if effect.sound ~= nil then
         Audio:PlaySoundEffect(effect.sound)
@@ -1411,6 +1453,65 @@ local function ResolveShot(side)
         table.insert(gDelayedSounds, { time = effect.stinger_delay, name = effect.stinger })
     end
     Game:DebugPrint(string.format('Effect: %s %s %d %s', effect.kind, effect.word, effect.count, effect.line))
+end
+
+-- A landslide on the mountain: the whole screen shakes hard, the text RUMBLE RUMBLE slams in over the place where it started (State 'crumble_x', 'crumble_y': the
+-- tiles that fell, their top) and the mountain rumbles.
+function ShowRumble()
+    local rumble = Effects.kRumble
+    local x = math.max(190.0, math.min(834.0, State:GetValue('crumble_x', 512.0)))
+    local y = math.max(150.0, math.min(480.0, State:GetValue('crumble_y', 300.0) - 20.0))
+    local entity = gScene:SpawnEntity('Hit Effect', { pos = glm.vec2:new(x, y), layer = 2 })
+    if entity ~= nil then
+        CallMethod(entity, 'Setup', rumble.word, rumble.colour[1], rumble.colour[2], rumble.colour[3], rumble.scale, rumble.hold, 0)
+    end
+    gShake.Screen(rumble.shake.amp, rumble.shake.time)
+    Audio:PlaySoundEffect(rumble.sound)
+    Game:DebugPrint(string.format('Rumble: %d tiles', State:GetValue('crumble_tiles', 0.0)))
+end
+
+-- The big red button of the Office: the third press launches the nuclear solution (lua/nuke.lua): the Office closes, a bomb falls on the castle of the opponent and
+-- another one on the castle of the player, a huge explosion fills the screen, the picture is cut (noise) and after a few seconds the main menu is shown.
+function LaunchNuke()
+    if gTurn ~= 'player' or Nuke.IsActive() then
+        return
+    end
+    if gShopOpen then
+        Game:CloseUI(0)
+    end
+    gAimUp, gAimDown, gLoadUp, gLoadDown = false, false, false, false
+    gPassHold, gPassUp = nil, nil
+    Controls.buy, Controls.locked = nil, nil
+    gTurn = 'nuke'
+    ShowSelection(false)
+    Nuke.Start(gScene, {
+        player_castle = GetCastleName('player'),
+        cpu_castle = GetCastleName('cpu'),
+        shake = function(amp, time)
+            gShake.Screen(amp, time)
+        end,
+        -- when the picture is cut the caption of the news banner says so (it stays: the incidents don't change it any more)
+        caption = function(text)
+            if gCaption ~= nil then
+                gCaption.locked = true
+                SetCaption(text, { 1.0, 0.45, 0.38 })
+            end
+        end,
+        done = function() LeaveGameOver() end,
+    })
+end
+
+-- A press of the big red button.
+function PressNuke()
+    if Nuke.IsActive() then
+        return
+    end
+    Nuke.clicks = Nuke.clicks + 1
+    if Nuke.clicks >= 3 then
+        LaunchNuke()
+    elseif gShopUI ~= nil then
+        gShopUI:FindWidgetByName('nuke'):SetText(Nuke.ButtonText())
+    end
 end
 
 local function RefreshShop()
@@ -1425,6 +1526,10 @@ local function RefreshShop()
         gShopUI:FindWidgetByName(widget_name):Enable(on)
     end
     Set('money', string.format('MONEY %d', eco.money))
+    local nuke_button = gShopUI:FindWidgetByName('nuke')
+    if nuke_button ~= nil then
+        nuke_button:SetText(Nuke.ButtonText())
+    end
     gShopUI:FindWidgetByName('tax'):SetValue(eco.tax + 0.0)
     Set('name_powder', string.format('GUNPOWDER +%d', Economy.kShopItems.powder.amount))
     for _, item in ipairs({ 'powder', 'balls' }) do
@@ -1929,6 +2034,8 @@ function BeginPlay(scene, map)
             SetMaterial('Background', 'Sky', 'SSBgSkyNight')
         end
         NightSky.timer = util.Random(3, 8) + 0.0
+        NightSky.day_timer = util.Random(8, 18) + 0.0
+        gShake.rumble_seen = 0.0 -- (a new game: the landslides of the last one are forgotten, see GenerateMap in the map script)
         local overlay = scene:FindEntity('NightOverlay')
         if overlay ~= nil then
             overlay:SetVisible(night)
@@ -2025,6 +2132,7 @@ end
 function EndPlay(scene, map)
     Game:DebugPrint('EndPlay called.')
     Audio:KillMusic('music_game', 1000)
+    Nuke.Reset()
     gScene = nil
     gGameOverScreen = nil
     gSurrenderPrompt = false
@@ -2077,6 +2185,7 @@ function Update(game_time, dt)
         State:DelValue('office_tax')
         SetPlayerTax(requested)
     end
+    Nuke.Update(dt)
     UpdateNews(dt)
     -- the sounds that wait for their time
     for i = #gDelayedSounds, 1, -1 do
@@ -2087,14 +2196,14 @@ function Update(game_time, dt)
             table.remove(gDelayedSounds, i)
         end
     end
-    -- the screen shake of a big hit: the viewport jumps around by a few units, and goes back
-    if gShakeTime > 0.0 then
-        gShakeTime = gShakeTime - dt
-        if gShakeTime > 0.0 then
-            Game:SetViewport(util.Random(-gShakeAmp, gShakeAmp), util.Random(-gShakeAmp, gShakeAmp), 1024, 768)
-        else
-            Game:SetViewport(0, 0, 1024, 768)
-        end
+    -- the screen shake of a big hit (the viewport with the shake applied: its offset moves the camera, see gShake.Screen)
+    local view = Camera.Update(dt)
+    Game:SetCameraPosition(view:GetX(), view:GetY())
+    -- the mountain crumbles (lua/25llgYKgGm.lua, the map script): a landslide of enough tiles shakes the whole screen and shows the text on the mountain
+    local crumble_seq = State:GetValue('crumble_seq', 0.0)
+    if crumble_seq ~= gShake.rumble_seen then
+        gShake.rumble_seen = crumble_seq
+        ShowRumble()
     end
     -- the rotation of the pivot of the wind arrow has to be set in every update (it is lost when it is only set once, the idle animation of
     -- the indicator entity seems to reset it)
@@ -2124,6 +2233,7 @@ function Update(game_time, dt)
     UpdateSpeech(dt)
     BallMarker.Update()
     NightSky.Update(dt)
+    NightSky.UpdateDay(dt)
     UpdateMatchClock(dt)
     -- the notice row of the player HUD: a message for a few seconds, and when there are no messages the hint about the office, but only on the
     -- turn of the player when the office is not open (that's when the O key does something)
@@ -2326,6 +2436,9 @@ end
 --    ...
 -- end
 function OnKeyDown(symbol, modifier_bits)
+    if Nuke.IsActive() then
+        return -- the nuclear solution: nothing works any more
+    end
     if gScene ~= nil and gHelpOpen then
         -- the help: F1 and Escape go back to the main page from the page of a topic and close the help from the main page; Enter the same; the keys 1 - 7 open the
         -- topics; nothing else works
@@ -2505,6 +2618,9 @@ function OnUIClose(ui, result)
     if ui:GetName() == 'Office' then
         gShopOpen = false
         gShopUI = nil
+        if not Nuke.IsActive() then
+            Nuke.clicks = 0 -- the button has to be pressed three times in a row, in one visit of the Office
+        end
     elseif ui:GetName() == 'Surrender' then
         gSurrenderPrompt = false
     elseif ui:GetName() == 'Help' then
@@ -2548,6 +2664,12 @@ function OnUIAction(ui, action)
         return
     end
     if ui:GetName() ~= 'Office' then
+        return
+    end
+    if action.name == 'nuke' then
+        if action.type == 'ButtonPress' then
+            PressNuke()
+        end
         return
     end
     if action.name == 'tax' and action.type == 'ValueChange' then

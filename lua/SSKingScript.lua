@@ -1,9 +1,9 @@
 --
 -- King script. The 'King' entity (art/build_kings.py) is the leader of a castle as a king in the king slot of the castle. It has a sprite node for every
--- leader (KingEagle, KingBear, KingPanda, KingMoose), only the node of the leader of the castle is shown.
+-- leader (KingEagle, KingBear, KingPanda, KingMoose, KingCat), only the node of the leader of the castle is shown.
 --
 -- The game script calls (CallMethod(king, 'Name', ...)):
---   SetLeader(king, map)  show the king of the leader. map is the leader icon map of the game: 'Eagle', 'Bear', 'Panda' or 'Moose'.
+--   SetLeader(king, map)  show the king of the leader. map is the leader icon map of the game: 'Eagle', 'Bear', 'Panda', 'Moose' or 'Cat'.
 --   Worried(king)         the king is worried (a ball is coming or has hit the castle): wide eyes, open mouth, trembling
 --   Cheer(king)           the king cheers (arms up)
 --   Die(king)             the king dies: the crown flies off and he slumps. The last frame stays on the screen.
@@ -11,10 +11,10 @@
 --   Reset(king)           the king is alive and well again (the idle animation)
 -- The animations (the tracks of the entity) run the sprite cycles of the king material, the idle track makes the king blink now and then.
 --
--- In the preview of the entity: the keys 1 (worried), 2 (cheer), 3 (die), 0 (reset) and 4 5 6 7 (the leader: eagle, bear, panda, moose).
+-- In the preview of the entity: the keys 1 (worried), 2 (cheer), 3 (die), 0 (reset) and 4 5 6 7 8 (the leader: eagle, bear, panda, moose, cat).
 --
 
-local kLeaderMaps = { 'Eagle', 'Bear', 'Panda', 'Moose' }
+local kLeaderMaps = { 'Eagle', 'Bear', 'Panda', 'Moose', 'Cat' }
 local gLeader = {} -- the leader map of each king by the instance id of the entity
 local gDead = {}   -- the kings that have died, by the instance id
 
@@ -81,5 +81,7 @@ function OnKeyDown(king, symbol, modifier_bits)
         SetLeader(king, 'Panda')
     elseif symbol == wdk.Keys.Key7 then
         SetLeader(king, 'Moose')
+    elseif symbol == wdk.Keys.Key8 then
+        SetLeader(king, 'Cat')
     end
 end

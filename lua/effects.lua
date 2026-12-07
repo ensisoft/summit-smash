@@ -7,7 +7,7 @@
 -- Below the big word there can be a line of the leader that fired the shot (kLeaderLines): often for the big things, always for the king.
 --
 -- Usage:
---   local effect = Effects.Pick({ tiles = 4, cannons = 0, king = false }, 'Eagle')   -- the leader map of the shooter: Eagle, Bear, Panda or Moose
+--   local effect = Effects.Pick({ tiles = 4, cannons = 0, king = false }, 'Eagle')   -- the leader map of the shooter: Eagle, Bear, Panda, Moose or Cat
 --   effect = nil (nothing to show) or a table: kind, word, line ('' for none), colour {r, g, b}, scale, hold (seconds), shake { amp, time }, place
 --   ('impact', 'cannon' or 'centre': where the game puts it), sound (the name of an audio graph, nil for none), stinger (the stinger of the leader, only
 --   when the line of the leader is shown, else nil) and stinger_delay (seconds)
@@ -28,8 +28,12 @@ Effects.kEvents = {
                  shake = { amp = 8, time = 0.5 }, place = 'centre', leader_chance = 1.0, sound = 'fx_king' },
 }
 
+-- The landslide: when enough tiles of the mountain fall down (a crater under a big part of it: lua/25llgYKgGm.lua, Crumble) the game shakes the whole screen hard and slams
+-- this text on the mountain. It is not about the shot, so it isn't one of the events above (the game script shows it: ShowRumble).
+Effects.kRumble = { word = 'RUMBLE RUMBLE', colour = { 0.93, 0.62, 0.28 }, scale = 0.8, hold = 2.2, shake = { amp = 14, time = 1.8 }, sound = 'rumble' }
+
 -- The signature stinger of each leader (an audio graph), by the leader map. It plays a moment after the sound of the effect when the leader line is shown.
-Effects.kLeaderStingers = { Eagle = 'stinger_slam', Bear = 'stinger_medved', Panda = 'stinger_panda', Moose = 'stinger_sisu' }
+Effects.kLeaderStingers = { Eagle = 'stinger_slam', Bear = 'stinger_medved', Panda = 'stinger_panda', Moose = 'stinger_sisu', Cat = 'stinger_shah' }
 Effects.kStingerDelay = 0.25 -- seconds after the sound of the effect
 
 -- The extra lines of the leaders, by the leader map. 'king' is for the king hit.
@@ -37,7 +41,8 @@ Effects.kLeaderLines = {
     Eagle = { lines = { 'TREMENDOUS!', 'BIGLY!', 'NOBODY DOES IT BETTER!' }, king = { 'AMERICA WINS!', 'SAD! BUT TREMENDOUS!' } },
     Bear  = { lines = { 'DA!', 'FOR THE MOTHERLAND!', 'NO MERCY, COMRADE!' }, king = { 'LONG LIVE THE BEAR!', 'NYET, YOUR KING!' } },
     Panda = { lines = { 'HARMONY!', 'BAMBOO STRIKES!', 'BALANCE RESTORED!' }, king = { 'THE DRAGON ROARS!', 'FORTUNE FAVOURS US!' } },
-    Moose = { lines = { 'SISU!', 'SAUNA TIME!', 'NORTHERN POWER!', 'KARJALA TAKAS!' }, king = { 'KIITOS AND GOODBYE!', 'THE NORTH WINS!' } },
+    Moose = { lines = { 'SISU!', 'SAUNA TIME!', 'NORTHERN POWER!', 'KARJALA TAKAS!', 'CHA CHA CHA!' }, king = { 'KIITOS AND GOODBYE!', 'THE NORTH WINS!' } },
+    Cat   = { lines = { 'MEOW!', 'SAFFRON POWER!', 'PURRFECT SHOT!', 'NINE LIVES, ZERO MERCY!' }, king = { 'THE CARPET FLIES!', 'THE STORY ENDS HERE!' } },
 }
 
 -- What a leader of the CPU says when it passes the turn: 'empty' (the cannon of the slot is destroyed) or 'ammo' (out of gunpowder or cannon balls).
@@ -46,6 +51,7 @@ Effects.kPassLines = {
     Bear  = { empty = { 'DA, WE WAIT.', 'CANNON IS RESTING.' }, ammo = { 'NO POWDER, COMRADE!', 'VODKA FOR BALLS?' } },
     Panda = { empty = { 'BALANCE... AND BAMBOO.', 'THE CANNON SLEEPS.' }, ammo = { 'EMPTY LIKE THE SKY.', 'PATIENCE IS POWER.' } },
     Moose = { empty = { 'SAUNA BREAK!', 'THE CANNON IS COLD.' }, ammo = { 'OUT OF AMMO, SISU!', 'COFFEE BREAK!' } },
+    Cat   = { empty = { 'THE CANNON IS NAPPING.', 'NO CANNON, MEOW.' }, ammo = { 'OUT OF SAFFRON!', 'THE CARPET IS EMPTY.' } },
 }
 
 local function Choose(list)

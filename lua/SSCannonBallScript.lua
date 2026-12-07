@@ -34,61 +34,17 @@ local kGroundRow = 36
 -- remove the tiles above this row.
 local kBaselineRow = kGroundRow + 1
 
--- The effects of a hit are entities that are spawned at the hit and emit their particles right away. The particle
--- colours are set after the spawn, from the colour of the tile.
-local kDustEffect   = 'Hit Dust Effect'
+-- The effects of a hit are entities that are spawned at the hit and emit their particles right away (lua/earthfx.lua: the particles of the terrain, with the colours
+-- of the environment). The blast of a cannon that is hit is spawned here.
+local EarthFx = require('ws://lua/earthfx.lua')
+local SpawnEffect = EarthFx.SpawnEffect
+local SpawnEarth  = EarthFx.SpawnEarth
 local kBlastEffect  = 'Cannon Blast Effect'
 -- The sound effect (the audio graph of the same name, sounds/cannon_hit_wall.ogg) of a ball hitting the wall of a castle.
 local kHitWallSound = 'cannon_hit_wall'
 -- ... of a ball landing on the terrain or the meadow, and of a ball that hits a cannon.
 local kGroundSound = 'hit_ground'
 local kCannonHitSound = 'cannon_hit'
-local kDirtEffect   = 'Dirt Burst Effect'
-local kEffectLayer  = 1 -- in front of the map and the castles, same as the balls
-
-local function Mix(a, b, t)
-    return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t }
-end
-
-local function Scale(c, k)
-    return { math.min(1.0, c[1] * k), math.min(1.0, c[2] * k), math.min(1.0, c[3] * k) }
-end
-
--- Spawn an effect and emit the particles. The colours are optional, tables of {r, g, b} in 0..1.
-local function SpawnEffect(scene, class_name, x, y, count, start_colour, mid_colour, end_colour)
-    if ClassLib:FindEntityClass(class_name) == nil then
-        Game:DebugPrint('No effect entity class: ' .. class_name)
-        return
-    end
-    local effect = scene:SpawnEntity(class_name, { pos = glm.vec2:new(x, y), layer = kEffectLayer })
-    local drawable = effect:FindNode('Particles'):GetDrawable()
-    local night = State:GetValue('time_of_day', 'day') == 'night'
-    local function SetColour(name, c)
-        if c ~= nil then
-            if night then
-                c = { math.min(1.0, c[1] * 1.7 + 0.1), math.min(1.0, c[2] * 1.7 + 0.1), math.min(1.0, c[3] * 1.7 + 0.12) } -- (brighter: they are under the dim)
-            end
-            drawable:SetUniform(name, base.Color4f:new(c[1], c[2], c[3], 1.0))
-        end
-    end
-    SetColour('kParticleStartColor', start_colour)
-    SetColour('kParticleMidColor',   mid_colour)
-    SetColour('kParticleEndColor',   end_colour)
-    drawable:Command('EmitParticles', { count = count })
-end
-
--- What is thrown up where a ball hits the terrain: pieces of the soil, a puff of dust, and bits of the surface when it hits the surface (grass in the meadow, snow in
--- Lapland, sand in the desert). The colours and the numbers are the ones of the environment of the game (lua/environments.lua, fx).
-local Environments = require('ws://lua/environments.lua')
-local function SpawnEarth(scene, x, y, on_grass)
-    local fx = Environments.Get(State:GetValue('environment', Environments.kDefault)).fx
-    local soil = fx.soil
-    SpawnEffect(scene, kDirtEffect, x, y, fx.chunks, Scale(soil, 1.3), soil, Scale(soil, 0.6))
-    SpawnEffect(scene, kDustEffect, x, y, fx.puffs, Mix(soil, fx.dust_light, fx.dust_k), Mix(soil, fx.dust_mid, 0.4 + (fx.dust_k - 0.5) * 0.6), Scale(soil, 0.6))
-    if on_grass then
-        SpawnEffect(scene, kDirtEffect, x, y, fx.bits, Scale(fx.surface, 1.2), fx.surface, Scale(fx.surface, 0.6))
-    end
-end
 
 -- Blow a round crater into the terrain around the given row and column.
 -- The foundations of the castles stay in place and so do the tiles below the ground level.
@@ -198,6 +154,8 @@ function Update(ball, game_time, dt)
             SpawnEarth(scene, x, y, on_grass)
             Audio:PlaySoundEffect(kGroundSound)
             MakeCrater(layer, row, col)
+            -- the tiles that were above the crater hang in the air now: the map script lets them fall (the mountain crumbles)
+            CallMethod(map, 'Crumble', row, col, math.ceil(kCraterRadius))
             TracePoint(ball, x, y, true)
             ball:Die()
             return

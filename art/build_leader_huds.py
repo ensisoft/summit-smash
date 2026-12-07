@@ -27,7 +27,7 @@ from PIL import Image
 
 SCALE = 3
 ICON = 20
-LEADER_MAPS = ['Eagle', 'Bear', 'Panda', 'Moose']   # the texture maps of the leader icon material, in the rows of the sheet
+LEADER_MAPS = ['Eagle', 'Bear', 'Panda', 'Moose', 'Cat']   # the texture maps of the leader icon material, in the rows of the sheet
 PW, PH = 100, 24                         # the panel, art px
 HUD_Y = 44.0                             # scene y of the centre of the CPU panel. The player panel hangs from the same top edge
 PH_STATS = 20                            # the height of the stats row of the player panel, art px
@@ -181,6 +181,46 @@ def moose(frame=0):
     a.outline()
     return a.im
 
+def cat(frame=0):
+    """Shah Saffron, the Persian cat of Iran: a fluffy cream head with a flat face, big eyes and a small gold crown with a red gem. The special moves flick an ear and meow."""
+    blink, special = frame_spec(frame)
+    a = Art()
+    fur, fur_d, fur_l = (242, 228, 202), (206, 184, 150), (252, 246, 232)
+    gold, gold_d, gem = (244, 192, 48), (200, 140, 24), (214, 36, 52)
+    saffron = (232, 124, 26)
+    a.ellipse(10, 20, 9, 4.5, fur_d, (170, 146, 112))                       # the fluffy shoulders
+    a.ellipse(10, 17.5, 7.6, 3.6, fur, fur_d)                               # the ruff around the neck
+    flick_l = 1 if special == 1 else 0                                      # the ears, one of them flicks in the special moves
+    flick_r = 1 if special == 2 else 0
+    for mirror, flick in ((False, flick_l), (True, flick_r)):               # the pointed ears with a pink inside
+        def px(x): return 19 - x if mirror else x
+        for y, (x0, x1) in enumerate([(3, 4), (3, 5), (3, 6), (3, 6), (4, 7)], start=3 + flick):
+            for x in range(x0, x1 + 1): a.put(px(x), y, fur if x > x0 else fur_d)
+        a.put(px(4), 5 + flick, (236, 150, 160)); a.put(px(4), 6 + flick, (236, 150, 160))
+    a.ellipse(10, 11.5, 7.2, 6.4, fur, fur_d)                              # the broad head
+    a.ellipse(4.0, 14.5, 2.4, 2.0, fur_l); a.ellipse(16.0, 14.5, 2.4, 2.0, fur_l)   # the fluffy cheeks
+    red, red_d, red_l = (206, 34, 46), (148, 20, 36), (236, 70, 72)
+    a.rect(6, 1, 13, 1, red_l)                                              # the fez: a flat top...
+    a.rect(5, 2, 14, 5, red)                                                # ...a red cone cap, a bit wider at the top
+    a.rect(13, 2, 14, 5, red_d); a.rect(5, 2, 5, 5, red_d)
+    a.rect(6, 5, 13, 5, red_d)
+    a.rect(6, 6, 13, 6, saffron)                                            # a saffron coloured band under it
+    a.put(14, 1, gold); a.put(15, 2, gold); a.put(15, 3, gold); a.put(15, 4, gold); a.rect(15, 5, 16, 8, gold)    # the gold tassel hangs from the top
+    eye, pupil = (74, 158, 214), (20, 28, 44)
+    for x0 in (5, 11):                                                      # the big round eyes
+        if not blink:
+            a.rect(x0, 8, x0 + 3, 11, eye); a.rect(x0 + 1, 9, x0 + 2, 11, pupil); a.put(x0 + 1, 9, (250, 250, 250))
+        else:
+            a.rect(x0, 10, x0 + 3, 10, (60, 44, 34))                        # blink: a dark line
+    for x, y in ((5, 7), (6, 7), (13, 7), (14, 7)): a.put(x, y, fur_d)      # the brows (a little stern)
+    a.rect(9, 13, 10, 13, (232, 120, 134))                                 # the small flat nose
+    if special == 0:
+        a.put(8, 14, (110, 70, 70)); a.put(9, 15, (110, 70, 70)); a.put(10, 15, (110, 70, 70)); a.put(11, 14, (110, 70, 70))   # the smug smile
+    else:                                                                   # the meow: the mouth is open
+        a.rect(9, 14, 10, 15, (120, 34, 44)); a.put(9, 16 if special == 2 else 15, (236, 150, 160))
+    a.outline()
+    return a.im
+
 def keg():
     a = Art()
     # barrel body, wider in the middle, two metal hoops, the powder on top with a spark
@@ -249,7 +289,7 @@ def make_unrest_tiles(path):
 def make_icons(path):
     """The sheet: a row of FRAMES frames for every leader."""
     sheet = Image.new('RGBA', (ICON * FRAMES, ICON * len(LEADER_MAPS)), (0, 0, 0, 0))
-    for row, draw in enumerate((eagle, bear, panda, moose)):
+    for row, draw in enumerate((eagle, bear, panda, moose, cat)):
         for f in range(FRAMES): sheet.paste(draw(f), (f * ICON, row * ICON))
     sheet.save(path)
 

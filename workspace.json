@@ -114,6 +114,30 @@
         "__version": 6,
         "is-valid": true
     },
+    "SSBirdAMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBirdBMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSBirdFlock": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSBirdFlockScript": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
     "SSCannon": {
         "__tag_list": [
         ],
@@ -338,6 +362,12 @@
         "__version": 6,
         "is-valid": true
     },
+    "SSFxRumbleRumbleMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
     "SSFxSmashMat": {
         "__tag_list": [
         ],
@@ -450,8 +480,7 @@
         "__tag_list": [
         ],
         "__version": 3,
-        "is-valid": true,
-        "problem": "Missing dependency 'SSKingScript'"
+        "is-valid": true
     },
     "SSKingScript": {
         "__tag_list": [
@@ -615,10 +644,82 @@
         "__version": 3,
         "is-valid": true
     },
+    "SSNuke": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSNukeBlast": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSNukeBombMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNukeFireballMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNukeRingMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNukeSolidMat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNukeStatic0Mat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNukeStatic1Mat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNukeStatic2Mat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
+    "SSNukeStatic3Mat": {
+        "__tag_list": [
+        ],
+        "__version": 6,
+        "is-valid": true
+    },
     "SSOfficeScript": {
         "__tag_list": [
         ],
         "__version": 1,
+        "is-valid": true
+    },
+    "SSPersepolis": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
+    "SSPersepolisTiles": {
+        "__tag_list": [
+        ],
+        "__version": 6,
         "is-valid": true
     },
     "SSPlayerHud": {
@@ -724,6 +825,12 @@
         "__tag_list": [
         ],
         "__version": 6,
+        "is-valid": true
+    },
+    "SSScreenFlash": {
+        "__tag_list": [
+        ],
+        "__version": 3,
         "is-valid": true
     },
     "SSShootingStar": {
@@ -912,6 +1019,12 @@
         "__version": 6,
         "is-valid": true
     },
+    "SSTvStatic": {
+        "__tag_list": [
+        ],
+        "__version": 3,
+        "is-valid": true
+    },
     "SSUnrestTilesMat": {
         "__tag_list": [
         ],
@@ -1089,6 +1202,18 @@
         "__version": 1,
         "is-valid": true
     },
+    "SSnuke_blast": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSnuke_whistle": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
     "SSoffice_close": {
         "__tag_list": [
         ],
@@ -1107,6 +1232,12 @@
         "__version": 1,
         "is-valid": true
     },
+    "SSrumble": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
     "SSspin_tick": {
         "__tag_list": [
         ],
@@ -1120,6 +1251,12 @@
         "is-valid": true
     },
     "SSstinger_panda": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SSstinger_shah": {
         "__tag_list": [
         ],
         "__version": 1,
@@ -1150,6 +1287,12 @@
         "is-valid": true
     },
     "SSturn_change": {
+        "__tag_list": [
+        ],
+        "__version": 1,
+        "is-valid": true
+    },
+    "SStv_static": {
         "__tag_list": [
         ],
         "__version": 1,

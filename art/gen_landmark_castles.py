@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the landmark castles of Summit Smash:
-  White House, St. Basil's Cathedral, Temple of Heaven, Turku Castle.
+  White House, St. Basil's Cathedral, Temple of Heaven, Turku Castle, Persepolis.
 
 Each castle is painted as one 192x144 'art pixel' picture (1 art pixel == 1 scene unit,
 12 x 9 tiles of 16 units), then upscaled 2x (32px tiles in the sheet), sliced into tiles and
@@ -13,7 +13,7 @@ The tag of a tile node: '<index>;<stride>;<mask level 0>;<mask level 1>;<mask le
 the average colour of the tile, the hit effects use it for the colour of the dust and debris).
 
 usage: gen_landmark_castles.py <baller-dir> <out-dir-for-json> [castle key...]
-With the keys (WhiteHouse, StBasils, TempleHeaven, Turku) only those castles are generated. The nodes of an existing castle
+With the keys (WhiteHouse, StBasils, TempleHeaven, Turku, Persepolis) only those castles are generated. The nodes of an existing castle
 entity of the project ('Castle', or else the White House) are the template of the entities.
 """
 import sys, os, json, math, random, zlib
@@ -518,12 +518,97 @@ def turku():
         for x in range(a, b, 12): cv.vline(x, 137, 144, shade(granite_d, 0.8))
     return cv
 
+# ================================================================ PERSEPOLIS (Iran)
+def persepolis():
+    """Persepolis, the palace of the Persian kings: a sandstone terrace with the Gate of All Nations in the middle (a tall block with a cornice, a doorway for the
+    king, a gold winged sun disc over it and saffron coloured banners), two fluted columns with bull capitals and two low wings (a frieze of marching
+    figures under a stepped cornice) where the cannons stand."""
+    cv = Canvas()
+    S = rgb(214, 178, 124); Sl = rgb(232, 200, 148); Sd = rgb(170, 134, 88); Sk = rgb(112, 84, 52)
+    gold = rgb(240, 192, 56); gold_d = rgb(176, 124, 28); saffron = rgb(232, 120, 24); saffron_d = rgb(176, 78, 20); saffron_l = rgb(250, 164, 60)
+    night = rgb(60, 36, 36)
+    # the terrace under everything, with a plinth line
+    ashlar(cv, 0, 128, W, 144, S, Sd)
+    cv.hline(0, W, 128, Sl); cv.hline(0, W, 129, Sd)
+    cv.hline(0, W, 143, Sd)
+    # the wings: walls with a frieze of marching figures and a stepped cornice (the cannon stands on the top at y 88)
+    def wing(x0, x1):
+        ashlar(cv, x0, 92, x1, 128, S, Sd)
+        cv.rect(x0, 88, x1, 92, Sl); cv.hline(x0, x1, 91, Sd)                       # the top surface
+        for x in range(x0, x1):                                                      # the stepped merlons carved on the face under the top
+            lx = x % 8
+            h = (0, 1, 2, 3, 3, 2, 1, 0)[lx]
+            for y in range(92, 92 + h + 1): cv.set(x, y, Sd)
+        cv.rect(x0, 98, x1, 114, Sd)                                                 # the sunken frieze
+        for x in range(x0, x1):
+            lx = x % 8
+            if lx in (1, 2): [cv.set(x, y, S) for y in range(100, 112)]               # a figure: legs...
+            if lx in (1, 2, 3): [cv.set(x, y, Sl) for y in range(101, 107)]            # ...body
+            if lx == 2: cv.set(x, 99, Sl); cv.set(x, 100, Sl)                          # ...head
+            if lx in (4, 5, 6): cv.set(x, 105, Sl)                                     # a spear
+        cv.hline(x0, x1, 98, Sk); cv.hline(x0, x1, 113, Sk)
+    wing(0, 64); wing(128, W)
+    # the Gate of All Nations: the central block
+    ashlar(cv, 64, 44, 128, 128, S, Sd)
+    for y in range(40, 48):                                                          # the cornice: an Egyptian style gorge
+        grow = 4 - abs(y - 43) // 2
+        cv.rect(60 - 0, y, 132, y + 1, Sl if y < 44 else (S if y < 46 else Sd))
+    cv.hline(60, 132, 39, Sd); cv.hline(60, 132, 47, Sk)
+    for x in range(64, 128, 4):                                                      # the teeth under the cornice
+        cv.rect(x, 48, x + 2, 50, Sd)
+    # the doorway for the king (a flat top, a dark carved frame)
+    alcove(cv, 80, 112, 128 - SLOT_H, 128, False, rgb(84, 46, 40), Sd, rgb(120, 70, 56))
+    cv.rect(76, 90, 116, 94, Sl); cv.hline(76, 116, 93, Sk)                          # the lintel over the door
+    # the winged sun disc of gold above the door
+    cx, cy = 96, 74
+    for dy in range(-6, 7):
+        for dx in range(-6, 7):
+            if dx * dx + dy * dy <= 30: cv.set(cx + dx, cy + dy, gold if dx < 1 else gold_d)
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            if dx * dx + dy * dy <= 5: cv.set(cx + dx, cy + dy, saffron)
+    for side in (-1, 1):                                                              # the wings: layered feathers
+        for k in range(4):
+            y = cy - 3 + k * 3
+            for i in range(8 + (3 - k) * 2):
+                xx = cx + side * (6 + i)
+                cv.set(xx, y, gold if (i + k) % 2 else gold_d); cv.set(xx, y + 1, gold_d)
+    # saffron banners with a gold diamond hanging at both sides of the door
+    for bx in (68, 118):
+        cv.rect(bx, 54, bx + 10, 100, saffron)
+        cv.vline(bx, 54, 100, saffron_d); cv.vline(bx + 10, 54, 100, saffron_d)
+        cv.hline(bx, bx + 11, 54, gold_d)
+        for k in range(5):                                                            # the fringe
+            cv.set(bx + 1 + k * 2, 100, gold)
+        for dy in range(-7, 8):
+            for dx in range(-4, 5):
+                if abs(dx) * 2 + abs(dy) <= 8: cv.set(bx + 5 + dx, 76 + dy, saffron_l if abs(dx) + abs(dy) <= 4 else gold)
+        cv.set(bx + 5, 76, saffron_d)
+    # the columns in front: fluted, with bull capitals, a column at each side of the gate
+    def column(x, top, bottom):
+        for y in range(top, bottom):
+            for xx in range(x, x + 8):
+                c = Sl if xx in (x + 1, x + 2) else (Sd if xx in (x + 6, x + 7) else S)
+                if xx in (x + 3, x + 5) and y % 2 == 0 and y > top + 10: c = Sd           # the flutes
+                cv.set(xx, y, c)
+        cv.rect(x - 2, bottom - 4, x + 10, bottom, Sd); cv.hline(x - 2, x + 10, bottom - 4, Sl)       # the base
+        cv.rect(x - 1, top + 6, x + 9, top + 10, Sd)                                  # the neck rings
+        cv.rect(x - 4, top, x + 12, top + 6, S); cv.hline(x - 4, x + 12, top, Sl)    # the capital: a block with two bull heads
+        cv.rect(x - 6, top + 1, x - 3, top + 5, Sd); cv.rect(x + 11, top + 1, x + 14, top + 5, Sd)   # the protomes (the bulls look out)
+        cv.set(x - 6, top, Sd); cv.set(x + 13, top, Sd)
+        cv.set(x - 5, top + 2, night); cv.set(x + 12, top + 2, night)                   # the eyes
+        cv.set(x - 6, top - 1, gold_d); cv.set(x + 13, top - 1, gold_d)                  # the horns
+    for x in (52, 132): column(x, 56, 128)
+    cv.hline(0, W, 143, Sk)
+    return cv
+
 CASTLES = [
     # key, display name, painter, marker positions (art px in the 192x144 canvas)
     ('WhiteHouse', 'White House',            white_house, {'l': (28, 80), 'r': (164, 80), 'c': (208, 144), 'k': (96, 128)}),
     ('StBasils',   "St. Basil's Cathedral",  basils,      {'l': (28, 96), 'r': (164, 96), 'c': (208, 144), 'k': (96, 138)}),
     ('TempleHeaven', 'Temple of Heaven',      temple,      {'l': (28, 88), 'r': (164, 88), 'c': (208, 144), 'k': (96, 128)}),
     ('Turku',        'Turku Castle',          turku,       {'l': (28, 80), 'r': (164, 80), 'c': (208, 144), 'k': (96, 128)}),
+    ('Persepolis',  'Persepolis',            persepolis,  {'l': (28, 88), 'r': (164, 88), 'c': (208, 144), 'k': (96, 128)}),
 ]
 
 def rid(rng, n=10):

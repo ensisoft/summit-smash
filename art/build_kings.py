@@ -20,7 +20,7 @@ import sys, os, json
 from PIL import Image
 
 W, H = 24, 32                      # a frame, art px
-LEADERS = ['Eagle', 'Bear', 'Panda', 'Moose']
+LEADERS = ['Eagle', 'Bear', 'Panda', 'Moose', 'Cat']
 OUT = (38, 26, 22, 255)
 ROBE, ROBE_D, ERMINE = (178, 32, 44), (126, 22, 36), (246, 244, 238)
 GOLD, GOLD_D, GOLD_L = (250, 204, 60), (196, 140, 26), (255, 240, 160)
@@ -55,6 +55,7 @@ LEADER = {
     'Bear':  dict(skin=(150, 100, 62),  eyes=([(7, 10)], [(12, 10)]), eye=(24, 20, 20), mouth=15, crown=3),
     'Panda': dict(skin=(248, 248, 250), eyes=([(6, 10)], [(13, 10)]), eye=(250, 250, 250), mouth=15, crown=4),
     'Moose': dict(skin=(112, 80, 52),   eyes=([(7, 11)], [(12, 11)]), eye=(24, 20, 20), mouth=18, crown=4),
+    'Cat':   dict(skin=(242, 228, 202), eyes=([], []), eye=(24, 20, 20), mouth=15, crown=4),   # the eyes of the cat are drawn by its head (they are big)
 }
 
 def robe(a):
@@ -77,6 +78,26 @@ def head(a, leader, pose):
         a.ellipse(10, 11, 7.0, 6.6, (248, 248, 250), (216, 218, 226))
         a.ellipse(6.5, 10.5, 2.3, 2.8, (30, 30, 36)); a.ellipse(13.5, 10.5, 2.3, 2.8, (30, 30, 36))
         a.rect(9, 13, 10, 13, (24, 22, 24))
+    elif leader == 'Cat':
+        fur, fur_d, fur_l = (242, 228, 202), (206, 184, 150), (252, 246, 232)
+        for mirror in (False, True):                                                                  # the pointed ears with a pink inside
+            px = (lambda x: 19 - x) if mirror else (lambda x: x)
+            for y, (x0, x1) in enumerate([(3, 4), (3, 5), (3, 6), (3, 6), (4, 7)], start=3):
+                for x in range(x0, x1 + 1): a.put(px(x), y, fur if x > x0 else fur_d)
+            a.put(px(4), 5, (236, 150, 160)); a.put(px(4), 6, (236, 150, 160))
+        a.ellipse(10, 11.5, 7.2, 6.4, fur, fur_d)
+        a.ellipse(4.0, 14.5, 2.4, 2.0, fur_l); a.ellipse(16.0, 14.5, 2.4, 2.0, fur_l)                  # the fluffy cheeks
+        a.rect(9, 13, 10, 13, (232, 120, 134))                                                          # the small flat nose
+        for x, y in ((5, 7), (6, 7), (13, 7), (14, 7)): a.put(x, y, fur_d)                              # the brows
+        for x0 in (5, 11):                                                                              # the big eyes
+            if pose['eyes'] == 'open':
+                a.rect(x0, 8, x0 + 3, 11, (74, 158, 214)); a.rect(x0 + 1, 9, x0 + 2, 11, (20, 28, 44)); a.put(x0 + 1, 9, (250, 250, 250))
+            elif pose['eyes'] == 'wide':
+                a.rect(x0, 7, x0 + 3, 11, (250, 250, 250)); a.rect(x0 + 1, 9, x0 + 2, 10, (20, 28, 44))
+            elif pose['eyes'] == 'x':
+                for (dx, dy) in ((0, 0), (3, 0), (1, 1), (2, 1), (1, 2), (2, 2), (0, 3), (3, 3)): a.put(x0 + dx, 8 + dy, (24, 20, 20))
+            else:
+                a.rect(x0, 10, x0 + 3, 10, (60, 44, 34))
     else:
         fur, fur_d, antler, antler_d = (112, 80, 52), (84, 58, 38), (218, 190, 134), (170, 140, 92)
         for mirror in (False, True):
@@ -90,6 +111,7 @@ def head(a, leader, pose):
     # the eyes
     info = LEADER[leader]
     for eye in info['eyes']:
+        if not eye: continue
         cx, cy = eye[0]
         if pose['eyes'] == 'open':
             for (x, y) in eye: a.put(x, y, info['eye'])
