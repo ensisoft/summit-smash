@@ -7,15 +7,17 @@ A turn based artillery game about a very large mountain.
 Summit Smash is a 2.5D pixel art game made with the [DETONATOR 2D](https://github.com/ensisoft/detonator) game engine and its editor.
 It runs on Linux, Windows and in the browser (HTML5 / WebAssembly).
 
-**Play it in your browser: <https://games123.net/games/uploads/summit-smash/game.html>**
+**Play it in your browser:<br>
+<https://games123.net><br>
+<https://ensisoft.itch.io/summit-smash>**
 
 ## Building and running
 
-The game is a DETONATOR 2D workspace. Build the engine and the editor first, see the
-[build instructions](https://github.com/ensisoft/detonator/blob/master/BUILDING.md) of the engine, then open this folder as a workspace
-in the editor (`workspace.json`). The editor can play the game, and package it for Linux, Windows and the web.
+The game is a DETONATOR 2D project. Download the engine from  <https://github.com/ensisoft/detonator/releases>
+then open this folder as a workspace/project in the editor. The edito can then play the game and package it
+for Linux, Windows and the web.
 
-The game needs a recent version of the engine.
+The game needs a recent version of the engine. (Release-11 or newer)
 
 ## Project layout
 
@@ -44,7 +46,8 @@ The scripts in `art/` need Python with Pillow and numpy, and ffmpeg for the soun
   * [Orbitron](https://github.com/theleagueof/orbitron) by Matt McInerney, SIL Open Font License 1.1
   * Atari Font by Genshichi Yasui, freeware, free for personal and commercial use
 
-The leaders and the nations in the game are made-up caricatures for fun.
+All leaders and nations in the game are entirely fictional and any resemblance to real life countries
+and people are coincidental.
 
 ## License
 
